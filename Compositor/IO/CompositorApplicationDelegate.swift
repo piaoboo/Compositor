@@ -118,7 +118,11 @@ final class CompositorApplicationDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
             // Not while tests host the app: an update out since this build would come up as a modal alert and stop them.
             guard !Self.runsTests else { return }
-            do { try self?.updater.start() } catch { NSLog("Sparkle didn't start: \(error)") }
+            // Local Intel build: the upstream feed ships an arm64-only DMG that would replace
+            // this x86_64 build, and Sparkle's persisted preference can still ask for checks
+            // even when Info.plist says no. Leave the updater unstarted.
+            // Restore on upstream upgrade — see UPGRADE.md, section 三.
+            // do { try self?.updater.start() } catch { NSLog("Sparkle didn't start: \(error)") }
             #if DEBUG
             // Trying an update against a local feed: check straight away.
             if UserDefaults.standard.string(forKey: "UpdateFeedURL") != nil { self?.updater.checkForUpdates() }

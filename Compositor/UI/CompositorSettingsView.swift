@@ -156,18 +156,18 @@ private struct UpdateSettings: View {
                     detail("Installed version", value: installedVersion)
                     detail("Last checked", value: lastChecked?.formatted(date: .abbreviated, time: .shortened) ?? "Never")
                     Divider()
-                    Toggle("Check for updates automatically", isOn: Binding(get: { checksAutomatically }, set: {
-                        checksAutomatically = $0
-                        updater.automaticallyChecksForUpdates = $0
-                    }))
+                    // Local Intel build: the upstream feed ships an arm64-only DMG that would
+                    // replace this x86_64 build, so both switches below are inert.
+                    // Restore on upstream upgrade — see UPGRADE.md, section 三.
+                    Toggle("Check for updates automatically", isOn: Binding(get: { checksAutomatically }, set: { _ in }))
                     .toggleStyle(.checkbox)
+                    .disabled(true)
                     Button {
-                        updater.checkForUpdates()
                     } label: {
                         Text("Check for Updates…").padding(.horizontal, 14)
                     }
                     .buttonStyle(EditorToolbarPillStyle())
-                    .disabled(!canCheck)
+                    .disabled(true)
                 }
 
                 SettingsCard {

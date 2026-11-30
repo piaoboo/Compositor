@@ -1,5 +1,19 @@
 # Compositor
 
+> **Intel Mac build (x86_64) — this fork, version 1.8.1.**
+> Upstream ships arm64-only releases, so the official DMG and Homebrew cask do not run on an
+> Intel Mac. This branch builds and runs there, and keeps the arm64 update feed from replacing
+> it. 本分支为 Intel Mac（x86_64）构建 Compositor 1.8.1；上游只发布 arm64 包，在 Intel 机器上无法运行。
+>
+> What it changes:
+> - `ARCHS = x86_64` in both project-level build configurations
+> - Sparkle never starts: the update menu item and the Settings update controls are inert, and
+>   `SUEnableAutomaticChecks` is off, so the arm64-only feed cannot overwrite this build
+> - the bundled `compositor-mcp` helper is signed along with the app
+> - build, signing and verification steps, plus the known pitfalls: [UPGRADE.md](UPGRADE.md) (Chinese)
+>
+> The upstream project description follows.
+
 Adobe Photoshop costs too much and tools like GIMP don’t feel familiar enough for me to stay in flow. That’s why I built Compositor.
 
 The goal was to create a full-featured image editor that is completely free and open source. I used to use Photoshop for compositing and post-processing, so Compositor is built around that workflow - with the tools needed to create a pixel-perfect final image.

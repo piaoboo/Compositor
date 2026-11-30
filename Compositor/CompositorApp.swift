@@ -111,9 +111,12 @@ struct CompositorApp: App {
                 }
                 // Grouped: a commands builder takes at most ten items.
                 Group {
-                    CommandGroup(after: .appInfo) {
-                        Button("Check for Updates…") { applicationDelegate.updater.checkForUpdates() }
-                    }
+                    // Local Intel build: the upstream feed ships an arm64-only DMG that would
+                    // replace this x86_64 build. Keep the menu item out entirely.
+                    // Restore on upstream upgrade — see UPGRADE.md, section 三.
+                    // CommandGroup(after: .appInfo) {
+                    //     Button("Check for Updates…") { applicationDelegate.updater.checkForUpdates() }
+                    // }
                     CommandGroup(after: .toolbar) {
                         Button("Search Commands…") {
                             CommandPaletteController.shared.toggle(session: session, over: applicationDelegate.projects.window)
