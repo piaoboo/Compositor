@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.compositor.upstream-check</string>
+
+	<!-- 后台任务：不抢 CPU、不弹 Dock -->
+	<key>ProcessType</key>
+	<string>Background</string>
+
+	<!-- 用绝对路径：launchd 的 PATH 极简，裸 python3 可能解析不到。
+	     /usr/bin/python3 是系统自带，与 ziva-probe 周检一致。 -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>__PROBE_DIR__/check_upstream.py</string>
+		<string>--notify</string>
+	</array>
+
+	<!-- 每周一 09:17 跑一次（避开整点；周末上游发版周一开工能看到）。 -->
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>1</integer>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>17</integer>
+	</dict>
+
+	<!-- 开机/登录时不立即跑；错过的调度由 launchd 唤醒后补跑。 -->
+	<key>RunAtLoad</key>
+	<false/>
+
+	<key>StandardOutPath</key>
+	<string>__PROBE_DIR__/logs/upstream-check.log</string>
+	<key>StandardErrorPath</key>
+	<string>__PROBE_DIR__/logs/upstream-check.log</string>
+
+	<!-- 失败不反复重试：这是「查一下」，不是关键服务。 -->
+	<key>ThrottleInterval</key>
+	<integer>3600</integer>
+</dict>
+</plist>
