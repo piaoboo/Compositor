@@ -63,12 +63,19 @@
 #endif
 #endif
 
+// Local Intel build: this trimmed tree ships only NEON kernels, no SSE/AVX
+// sources, so keep x86_64 on the portable C paths (see UPGRADE.md section 二).
+#if defined(__x86_64__) || defined(__i386__)
+#define WEBP_NO_X86_SIMD
+#endif
+
 // WEBP_HAVE_* are used to indicate the presence of the instruction set in dsp
 // files without intrinsics, allowing the corresponding Init() to be called.
 // Files containing intrinsics will need to be built targeting the instruction
 // set so should succeed on one of the earlier tests.
 #if (defined(__SSE2__) || defined(WEBP_MSC_SSE2)) && \
-    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE2))
+    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE2)) && \
+    !defined(WEBP_NO_X86_SIMD)
 #define WEBP_USE_SSE2
 #endif
 
@@ -77,7 +84,8 @@
 #endif
 
 #if (defined(__SSE4_1__) || defined(WEBP_MSC_SSE41)) && \
-    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE41))
+    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE41)) && \
+    !defined(WEBP_NO_X86_SIMD)
 #define WEBP_USE_SSE41
 #endif
 
@@ -86,7 +94,8 @@
 #endif
 
 #if (defined(__AVX2__) || defined(WEBP_MSC_AVX2)) && \
-    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_AVX2))
+    (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_AVX2)) && \
+    !defined(WEBP_NO_X86_SIMD)
 #define WEBP_USE_AVX2
 #endif
 
