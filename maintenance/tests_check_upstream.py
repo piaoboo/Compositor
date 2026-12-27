@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_upstream.py 的单元测试（stdlib unittest，无第三方依赖）。
 
-跑法：/usr/bin/python3 ~/Projects/compositor-maintenance/tests_check_upstream.py
+跑法：/usr/bin/python3 ~/ziva-probe/compositor/tests_check_upstream.py
 """
 from __future__ import annotations
 

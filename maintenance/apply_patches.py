@@ -165,7 +165,7 @@ def readme_block(version: str | None) -> str:
 >   `SUEnableAutomaticChecks` is off, so the arm64-only feed cannot overwrite this build
 > - libwebp's x86 SIMD is off (`WEBP_NO_X86_SIMD`): the trimmed libwebp tree ships NEON only
 > - the bundled `compositor-mcp` helper is signed along with the app
-> - build, signing and verification steps: `~/Projects/compositor-maintenance/UPGRADE.md` (Chinese)
+> - build, signing and verification steps, plus the known pitfalls: [UPGRADE.md](UPGRADE.md) (Chinese)
 >
 > The upstream project description follows.
 """

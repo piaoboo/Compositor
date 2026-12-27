@@ -6,7 +6,7 @@ https://github.com/robbietilton/Compositor
 上游只发布 **arm64** 的 DMG。这台机器是 Intel（x86_64），所以每次升级都要
 拉源码、重做本地改动、本地重编、重新签名。
 
-**本文件与 `build.sh`、`apply_patches.py` 一起放在 `~/Projects/compositor-maintenance/`**
+**本文件与 `build.sh`、`apply_patches.py` 一起放在 `~/ziva-probe/compositor/`**
 （仓库外——切到上游 tag 时不会随分支消失）。仓库在 `~/Projects/compositor-upstream`。
 
 环境（2026-11-30 实测）：
@@ -20,7 +20,7 @@ https://github.com/robbietilton/Compositor
 ## 一、升级流程（一条命令）
 
 ```sh
-cd ~/Projects/compositor-maintenance
+cd ~/ziva-probe/compositor
 git -C ~/Projects/compositor-upstream tag --sort=-v:refname | head -3   # 看最新 tag
 ./build.sh v2.2.1                                                        # 换成目标 tag
 ```
@@ -46,13 +46,13 @@ git -C ~/Projects/compositor-upstream tag --sort=-v:refname | head -3   # 看最
 上游有没有新版本（周检，详见 §七）：
 
 ```sh
-python3 ~/Projects/compositor-maintenance/check_upstream.py
+python3 ~/ziva-probe/compositor/check_upstream.py
 ```
 
 补丁脚本单独用（例如检查/排错）：
 
 ```sh
-python3 ~/Projects/compositor-maintenance/apply_patches.py ~/Projects/compositor-upstream --tag v2.2.1 --check
+python3 ~/ziva-probe/compositor/apply_patches.py ~/Projects/compositor-upstream --tag v2.2.1 --check
 ```
 
 补丁改动**不会自动提交**；需要时手动 `git add -A && git commit`（分支名 `intel-mac-<版本>`）。
@@ -76,7 +76,7 @@ python3 ~/Projects/compositor-maintenance/apply_patches.py ~/Projects/compositor
 cd ~/Projects/compositor-upstream
 git fetch --tags
 git checkout <tag>
-# 应用补丁：python3 ~/Projects/compositor-maintenance/apply_patches.py . --tag <tag>
+# 应用补丁：python3 ~/ziva-probe/compositor/apply_patches.py . --tag <tag>
 xcodebuild -project Compositor.xcodeproj -scheme Compositor \
   -configuration Release -derivedDataPath ./build \
   ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
@@ -275,7 +275,7 @@ LS=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.f
 | 1 | 查询失败（网络/仓库/版本号畸形） | 不算「没更新」，不覆盖旧凭证；`--notify` 时弹「探针失效」 |
 
 ```sh
-cd ~/Projects/compositor-maintenance
+cd ~/ziva-probe/compositor
 python3 check_upstream.py            # 人工跑
 python3 check_upstream.py --notify   # 有新版时弹 macOS 通知
 python3 check_upstream.py --json     # 机器读
@@ -301,5 +301,5 @@ python3 check_upstream.py --json     # 机器读
 单元测试：
 
 ```sh
-/usr/bin/python3 ~/Projects/compositor-maintenance/tests_check_upstream.py
+/usr/bin/python3 ~/ziva-probe/compositor/tests_check_upstream.py
 ```

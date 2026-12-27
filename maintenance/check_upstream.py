@@ -11,9 +11,9 @@
 
 用法
 ----
-    python3 ~/Projects/compositor-maintenance/check_upstream.py            # 人工跑
-    python3 ~/Projects/compositor-maintenance/check_upstream.py --notify   # 有新版时弹 macOS 通知
-    python3 ~/Projects/compositor-maintenance/check_upstream.py --json     # 机器读
+    python3 ~/ziva-probe/compositor/check_upstream.py            # 人工跑
+    python3 ~/ziva-probe/compositor/check_upstream.py --notify   # 有新版时弹 macOS 通知
+    python3 ~/ziva-probe/compositor/check_upstream.py --json     # 机器读
 
 环境变量（一般不用设）：
     COMPOSITOR_REPO  默认 ~/Projects/compositor-upstream（用其 origin 查询 tag）
@@ -174,7 +174,7 @@ def run(remote_tag: str, local_version: str, local_build: str = "", *,
         "local_build": local_build,
         "verdict": verdict,
         "needs_upgrade": verdict == "newer",
-        "next_step": (f"cd ~/Projects/compositor-maintenance && ./build.sh {remote_tag}"
+        "next_step": (f"cd ~/ziva-probe/compositor && ./build.sh {remote_tag}"
                       if verdict == "newer" else None),
     }
 

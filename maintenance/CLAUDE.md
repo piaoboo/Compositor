@@ -5,9 +5,9 @@
 上游 `github.com/robbietilton/Compositor` 只发布 **arm64** DMG；这台机器是 Intel（x86_64），
 所以每次升级都要拉源码、重放本地补丁、本地重编、ad-hoc 签名、装进 `/Applications/Compositor.app`。
 
-- **本目录** `~/Projects/compositor-maintenance/`：维护脚本与手册（**不是 git 仓库**）
+- **本目录** `~/ziva-probe/compositor/`：维护脚本与手册（属于 ziva-probe 仓库，与 Ziva Probe 同仓维护）
 - **源码仓库** `~/Projects/compositor-upstream/`：`origin` = 上游，`fork` = `piaoboo/Compositor`，
-  本地分支 `intel-mac-<版本>`（如 `intel-mac-2.2.1`）
+  本地分支 `intel-mac-<版本>`（如 `intel-mac-2.2.1`）；`maintenance/` 是维护文件在 fork 上的同步副本
 - **已装 App** `/Applications/Compositor.app`（版本从 `Contents/Info.plist` 读，不保留旧版副本）
 
 | 文件 | 作用 |
@@ -25,7 +25,7 @@
 ## 标准流程
 
 ```sh
-cd ~/Projects/compositor-maintenance
+cd ~/ziva-probe/compositor
 python3 check_upstream.py --notify      # 1. 看上游有没有新版（或等周一通知）
 ./build.sh vX.Y.Z                       # 2. 编译 → 签名 → 校验 → 安装 → 启动验证
 ./build.sh --check                      # 随时校验已安装 App（不编译）
@@ -63,6 +63,7 @@ python3 check_upstream.py --notify      # 1. 看上游有没有新版（或等�
     bash 里变量后紧跟全角标点时写 `${VAR}`（如 `${LOG}）`），否则变量名会被吞。
 11. **本项目不套用 ziva-probe 的「每次改动升版本号 + gh release」**：版本号 SSOT 是上游 tag，
     本地已装版本从 Info.plist 读；也没有状态账本和 SpannerCG/Nanolize 流程。
+    只改 `compositor/` 时不推进 Ziva Probe 的 `APP_VERSION`。
 12. **`UPGRADE.md` 是手册正本。** 改了构建流程、补丁、签名或周检行为，同步更新对应章节。
 
 ## 验证纪律
